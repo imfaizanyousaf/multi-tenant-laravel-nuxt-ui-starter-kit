@@ -34,6 +34,7 @@ arch('authorization is delegated to policies')
         'App\Http\Controllers',
         'App\Http\Requests',
         'App\Actions',
+        'App\Queries',
         'App\Models',
         'App\Policies',
     ])
@@ -70,9 +71,45 @@ arch('actions leave validation to form requests')
         ValidationException::class,
     ]);
 
+arch('queries leave validation to form requests')
+    ->expect('App\Queries')
+    ->not->toUse([
+        'abort',
+        'abort_if',
+        'abort_unless',
+        'throw_if',
+        'throw_unless',
+        'validator',
+        Validator::class,
+        ValidationException::class,
+    ]);
+
 test('actions only create, update, or delete', function (): void {
     foreach (File::allFiles(app_path('Actions')) as $file) {
         expect($file->getFilenameWithoutExtension())->toMatch('/^(Create|Update|Delete)[A-Z]/');
+    }
+});
+
+test('queries end with query', function (): void {
+    foreach (File::allFiles(app_path('Queries')) as $file) {
+        expect($file->getFilenameWithoutExtension())->toMatch('/^[A-Z]\w*Query$/');
+    }
+});
+
+test('queries are final readonly and expose a typed get method', function (): void {
+    foreach (File::allFiles(app_path('Queries')) as $file) {
+        $query = 'App\\Queries\\'.str_replace(['/', '.php'], ['\\', ''], $file->getRelativePathname());
+        $reflection = new ReflectionClass($query);
+
+        expect($reflection->isFinal())->toBeTrue("{$query} must be final.")
+            ->and($reflection->isReadOnly())->toBeTrue("{$query} must be readonly.")
+            ->and($reflection->hasMethod('get'))->toBeTrue("{$query} must expose get().");
+
+        $returnType = $reflection->getMethod('get')->getReturnType();
+
+        expect($returnType)
+            ->toBeInstanceOf(ReflectionNamedType::class)
+            ->and($returnType?->getName())->not->toBe('void');
     }
 });
 

@@ -24,7 +24,8 @@
   - `ExportPersonalData` → `CreateExport`.
   - `NotifyAboutReplies` → `CreateReplyNotifications`.
 - Mirror the controller and form request it serves: `JobPostLikeController@store` → `CreateJobPostLikeRequest` → `CreateJobPostLike`.
-- Code that only reads is not an action: database reads go in `app/Queries` (`JobPostByReferenceQuery`), and pure parsing or computing goes in `app/Services` (`Urls`, `Mentions`).
+- Code that only reads is not an action: database reads go in `app/Queries` (`JobPostByReferenceQuery`) and expose `get()`.
+- Pure parsing or computing goes in `app/Services` (`Urls`, `Mentions`).
 - `tests/Unit/ArchTest.php` enforces this.
 
 @boostsnippet('Example action class', 'php')

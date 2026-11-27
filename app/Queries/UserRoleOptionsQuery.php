@@ -13,7 +13,7 @@ final readonly class UserRoleOptionsQuery
      *
      * @return array<int, string>
      */
-    public function handle(): array
+    public function get(): array
     {
         return Role::query()
             ->where('name', '!=', Role::SUPER_ADMIN)

@@ -16,7 +16,7 @@ final class UserTableController
      */
     public function __invoke(UserTableRequest $request, UserListQuery $userListQuery): DatatableResourceCollection
     {
-        $users = $userListQuery->handle(
+        $users = $userListQuery->get(
             $request->search(),
             $request->sort(),
             $request->perPage(),

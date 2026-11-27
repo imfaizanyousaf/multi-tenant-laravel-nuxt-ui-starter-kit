@@ -18,7 +18,7 @@ final readonly class UserListQuery
     /**
      * Get paginated users with filtering, sorting, and search.
      */
-    public function handle(
+    public function get(
         string $search = '',
         string $sort = '',
         int $perPage = 10,
