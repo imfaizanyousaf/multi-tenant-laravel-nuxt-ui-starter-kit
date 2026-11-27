@@ -3,6 +3,7 @@
 | Glob pattern | Guideline file | Description |
 | --- | --- | --- |
 | `app/Actions/**` | [app.actions.blade.php](app.actions.blade.php) | Domain action classes |
+| `app/Queries/**` | [app.queries.blade.php](app.queries.blade.php) | Read-only query classes |
 | `app/Http/Controllers/**` | [app.http.controllers.blade.php](app.http.controllers.blade.php) | Thin CRUD controllers |
 | `app/Http/Requests/**` | [app.http.requests.blade.php](app.http.requests.blade.php) | Form request validation and authorization |
 | `app/Http/Resources/**` | [app.http.resources.blade.php](app.http.resources.blade.php) | API resources and datatable collections |

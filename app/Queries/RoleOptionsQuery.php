@@ -13,7 +13,7 @@ final readonly class RoleOptionsQuery
      *
      * @return array<int, string>
      */
-    public function handle(): array
+    public function get(): array
     {
         return Permission::query()->pluck('name')->values()->all();
     }

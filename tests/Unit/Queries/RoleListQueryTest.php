@@ -12,7 +12,7 @@ test('role list query works with default arguments', function (): void {
     Role::create(['name' => 'Role A']);
     Role::create(['name' => 'Role B']);
 
-    $result = (new RoleListQuery)->handle();
+    $result = (new RoleListQuery)->get();
 
     expect($result->total())->toBe(3);
 });
@@ -21,7 +21,7 @@ test('role list query filters by search term', function (): void {
     Role::create(['name' => 'Manager']);
     Role::create(['name' => 'Editor']);
 
-    $result = (new RoleListQuery)->handle(search: 'Manager');
+    $result = (new RoleListQuery)->get(search: 'Manager');
 
     expect($result->total())->toBe(1);
     expect($result->items()[0]->name)->toBe('Manager');
@@ -32,13 +32,13 @@ test('role list query sorts by column and respects per page', function (): void 
     $editor = Role::create(['name' => 'Editor']);
     $writer = Role::create(['name' => 'Writer']);
 
-    $result = (new RoleListQuery)->handle(sort: 'name.asc', perPage: 2);
+    $result = (new RoleListQuery)->get(sort: 'name.asc', perPage: 2);
 
     expect($result->perPage())->toBe(2);
     expect($result->items()[0]->name)->toBe($editor->name)
         ->and($result->items()[1]->name)->toBe($manager->name);
 
-    $descResult = (new RoleListQuery)->handle(sort: 'name.desc');
+    $descResult = (new RoleListQuery)->get(sort: 'name.desc');
 
     expect($descResult->items()[0]->name)->toBe($writer->name);
 });
@@ -51,11 +51,11 @@ test('role list query falls back to latest when sort yields no column', function
     Role::query()->where('id', $writer->id)->update(['created_at' => now()->subMinutes(10)]);
     Role::query()->where('id', $editor->id)->update(['created_at' => now()->subMinutes(5)]);
 
-    $result = (new RoleListQuery)->handle(sort: 'name');
+    $result = (new RoleListQuery)->get(sort: 'name');
 
     expect($result->items()[0]->id)->toBe($editor->id);
 
-    $invalidSortResult = (new RoleListQuery)->handle(sort: 'password.asc');
+    $invalidSortResult = (new RoleListQuery)->get(sort: 'password.asc');
 
     expect($invalidSortResult->items()[0]->id)->toBe($editor->id);
 });

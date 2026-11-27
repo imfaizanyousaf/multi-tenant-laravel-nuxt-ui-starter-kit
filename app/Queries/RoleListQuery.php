@@ -18,7 +18,7 @@ final readonly class RoleListQuery
     /**
      * Get paginated roles with filtering, sorting, and search.
      */
-    public function handle(string $search = '', string $sort = '', int $perPage = 10): LengthAwarePaginator
+    public function get(string $search = '', string $sort = '', int $perPage = 10): LengthAwarePaginator
     {
         $query = Role::query()->with('permissions');
 

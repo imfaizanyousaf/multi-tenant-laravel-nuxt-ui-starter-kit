@@ -16,7 +16,7 @@ final class RoleTableController
      */
     public function __invoke(RoleTableRequest $request, RoleListQuery $roleListQuery): DatatableResourceCollection
     {
-        $roles = $roleListQuery->handle(
+        $roles = $roleListQuery->get(
             $request->search(),
             $request->sort(),
             $request->perPage(),

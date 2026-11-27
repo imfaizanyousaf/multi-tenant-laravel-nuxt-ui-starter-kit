@@ -16,6 +16,6 @@ final class UserOptionsController
      */
     public function __invoke(UserOptionsRequest $request, UserRoleOptionsQuery $userRoleOptionsQuery): array
     {
-        return $userRoleOptionsQuery->handle();
+        return $userRoleOptionsQuery->get();
     }
 }
